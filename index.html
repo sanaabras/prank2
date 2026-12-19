@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة عيد ميلاد ليلاس 🎉</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Fira+Code:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        /* --- الشاشة الأولى: الدعوة --- */
+        #invite-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.25);
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            border: 3px solid #ffb6c1;
+        }
+
+        .emoji {
+            font-size: 60px;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 900;
+            color: #d63384;
+            margin-bottom: 15px;
+        }
+
+        .details {
+            font-size: 19px;
+            line-height: 1.8;
+            color: #4a154b;
+            background: #fff0f5;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-weight: 700;
+        }
+
+        .loader-bar {
+            width: 100%;
+            height: 8px;
+            background: #ffe0e9;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .loader-fill {
+            height: 100%;
+            width: 0%;
+            background: #d63384;
+            transition: width 1s linear;
+        }
+
+        .loading-text {
+            font-size: 14px;
+            color: #777;
+            margin-top: 8px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* --- الشاشة الثانية: الاختراق الوهمي --- */
+        #hack-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: #000;
+            color: #00ff41;
+            font-family: 'Fira Code', monospace;
+            padding: 20px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            opacity: 0.35;
+        }
+
+        .terminal {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 25px auto;
+            background: rgba(0, 15, 0, 0.9);
+            border: 2px solid #00ff41;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.4);
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        #warning-banner {
+            color: #ff2a2a;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            border: 2px solid #ff2a2a;
+            padding: 10px;
+            margin-bottom: 15px;
+            animation: blink 0.7s infinite;
+            direction: rtl;
+        }
+
+        /* تنسيق الصورة في منتصف شاشة الاختراق */
+        #rama-photo-box {
+            display: none;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        #rama-photo-box img {
+            max-width: 220px;
+            max-height: 220px;
+            border: 3px solid #00ff41;
+            border-radius: 8px;
+            box-shadow: 0 0 18px rgba(0, 255, 65, 0.6);
+            object-fit: cover;
+        }
+
+        #log-output {
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        #progress-container {
+            margin-top: 15px;
+            border: 1px solid #00ff41;
+            padding: 3px;
+        }
+
+        #hack-bar {
+            height: 18px;
+            width: 0%;
+            background: #00ff41;
+            transition: width 0.3s;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        .glitch {
+            animation: shake 0.25s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(2px, 1px); }
+            25% { transform: translate(-2px, -1px); }
+            50% { transform: translate(1px, -2px); }
+            75% { transform: translate(-1px, 2px); }
+            100% { transform: translate(2px, -1px); }
+        }
+
+        /* --- الشاشة الثالثة: كشف المقلب --- */
+        #reveal-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #000000 0%, #000000 100%);
+            color: rgb(0, 0, 0);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        #reveal-screen h2 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        #reveal-screen p {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: #fff;
+            color: #764ba2;
+            border: none;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="invite-screen">
+        <div class="card">
+            <div class="emoji">🎂🎉🎈</div>
+            <h1>احتفلوا معنا بعيد ميلاد ليلاس الـ 13</h1>
+            <div class="details">
+                📅 اليوم: الأحد<br>
+                🏠 المكان: في منزلنا<br>
+                🕙 الساعة: 10:00
+            </div>
+            <div class="loader-bar">
+                <div class="loader-fill" id="invite-progress"></div>
+            </div>
+            <div class="loading-text" id="countdown-text">جاري تحميل التفاصيل... (8)</div>
+        </div>
+    </div>
+
+    <div id="hack-screen">
+        <canvas id="matrix"></canvas>
+        <div class="terminal">
+            <div>
+                <div id="warning-banner">⚠️ محاكاة أمنية: تم رصد وصول غير مصرح به! ⚠️</div>
+                <div id="log-output"></div>
+                <!-- مكان ظهور الصورة -->
+                <div id="rama-photo-box">
+                    <img src="images/rama.jpg" alt="rama">
+                </div>
+            </div>
+            <div>
+                <div id="hack-status" style="margin-bottom: 5px; font-weight: bold;">PROGRESS: 0%</div>
+                <div id="progress-container">
+                    <div id="hack-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reveal-screen">
+        <div style="font-size: 65px; margin-bottom: 10px;"></div>
+        
+        
+        <button class="btn" onclick="location.reload()"></button>
+    </div>
+
+    <script>
+        let timeLeft = 8;
+        const progressEl = document.getElementById('invite-progress');
+        const countdownText = document.getElementById('countdown-text');
+
+        const inviteInterval = setInterval(() => {
+            timeLeft--;
+            const percent = ((8 - timeLeft) / 8) * 100;
+            progressEl.style.width = percent + '%';
+            countdownText.textContent = `جاري تحميل التفاصيل... (${timeLeft})`;
+
+            if (timeLeft <= 0) {
+                clearInterval(inviteInterval);
+                startHackPhase();
+            }
+        }, 1000);
+
+        function startHackPhase() {
+            document.getElementById('invite-screen').style.display = 'none';
+            const hackScreen = document.getElementById('hack-screen');
+            hackScreen.style.display = 'block';
+            hackScreen.classList.add('glitch');
+
+            setTimeout(() => hackScreen.classList.remove('glitch'), 1200);
+            startMatrix();
+
+            const logs = [
+                "[SYSTEM] Initializing override simulation...",
+                "[NET] Bypassing local firewall... DONE",
+                "[SCAN] Locating virtual directories...",
+                "[FOUND] /images/rama.jpg",
+                "[DISPLAY] Loading image preview...",
+                "[SIMULATION] Processing virtual files... 50%",
+                "[SIMULATION] Processing virtual files... 95%",
+                "[FINAL] Completing sequence in 3...",
+                "[FINAL] 2...",
+                "[FINAL] 1..."
+            ];
+
+            const logOutput = document.getElementById('log-output');
+            const hackBar = document.getElementById('hack-bar');
+            const hackStatus = document.getElementById('hack-status');
+            const photoBox = document.getElementById('rama-photo-box');
+
+            let i = 0;
+            const logInterval = setInterval(() => {
+                if (i < logs.length) {
+                    logOutput.textContent += logs[i] + "\n";
+
+                    // إظهار الصورة في منتصف العملية (عند السطر الرابع)
+                    if (i === 4) {
+                        photoBox.style.display = 'block';
+                    }
+
+                    const pct = Math.round(((i + 1) / logs.length) * 100);
+                    hackBar.style.width = pct + '%';
+                    hackStatus.textContent = `PROGRESS: ${pct}%`;
+                    i++;
+                } else {
+                    clearInterval(logInterval);
+                    setTimeout(() => {
+                        document.getElementById('hack-screen').style.display = 'none';
+                        document.getElementById('reveal-screen').style.display = 'flex';
+                    }, 1200);
+                }
+            }, 1100);
+        }
+
+        function startMatrix() {
+            const canvas = document.getElementById('matrix');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*";
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+
+            setInterval(() => {
+                ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = "#00ff41";
+                ctx.font = fontSize + "px monospace";
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }, 50);
+        }
+    </script>
+</body>
+</html>
